@@ -3,7 +3,7 @@
 # sudo chown -R runner:runner /home/runner/.credentials /home/runner/.runner /home/runner/.settings 2>/dev/null || true
 # chmod 777 -R /home/runner/.credentials /home/runner/.runner /home/runner/.settings 2>/dev/null || true
 
-if [ ! -f ".config/.credentials" ] && [ ! -f ".config/.credentials_rsaparams" ] && [ ! -f ".config/.runner" ]; then
+if [ ! -f ".config-volume/.credentials" ] && [ ! -f ".config-volume/.credentials_rsaparams" ] && [ ! -f ".config-volume/.runner" ]; then
     # Create the runner and start the configuration experience
     echo "Registrando o runner..."
 
@@ -15,13 +15,18 @@ if [ ! -f ".config/.credentials" ] && [ ! -f ".config/.credentials_rsaparams" ] 
 
     ./config.sh --url "$URL" --token "$TOKEN" --name "$NAME" --labels "$LABELS" --unattended --replace
 
-    sudo chown -R runner:runner .config
-    cp -r .credentials .credentials_rsaparams .runner .config/
+    if [ $? -ne 0 ]; then
+        echo "Erro ao configurar o runner"
+        exit 1
+    fi
+
+    sudo chown -R runner:runner .config-volume
+    cp -r .credentials .credentials_rsaparams .runner .config-volume/
 
 elif [ ! -f ".credentials" ] && [ ! -f ".credentials_rsaparams" ] && [ ! -f ".runner" ]; then
     echo "Reconfigurando o runner..."
-    sudo chown -R runner:runner .config
-    cp .config/.credentials .config/.credentials_rsaparams .config/.runner .
+    sudo chown -R runner:runner .config-volume
+    cp .config-volume/.credentials .config-volume/.credentials_rsaparams .config-volume/.runner .
 fi
 
 if [ $? -ne 0 ]; then
