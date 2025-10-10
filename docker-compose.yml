@@ -11,4 +11,4 @@ services:
         volumes:
             - /var/run/docker.sock:/var/run/docker.sock
             - ./config:/home/runner/.config-volume
-            # - ./.env_internal:/.env
+            - ./.env_internal:/.env
