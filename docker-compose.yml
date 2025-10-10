@@ -1,5 +1,5 @@
 services:
-    ubuntu:
+    github-runner:
         image: github_runner_image
         build:
             context: .
