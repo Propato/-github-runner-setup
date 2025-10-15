@@ -2,24 +2,15 @@ FROM google/cloud-sdk:latest
 
 RUN apt-get update --fix-missing
 RUN apt-get install -y curl sudo
-# RUN apt-get install -y curl wget libicu-dev sudo perl adduser docker-cli
 RUN apt-get upgrade -y
-
-# RUN mkdir -p /usr/local/lib/docker/cli-plugins && \
-#     curl -SL https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose && \
-#     chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 
 # Limpeza
 RUN apt-get autoclean && \
     apt-get -yq remove --purge && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# ARG DOCKER_GID=999
-# RUN groupmod -g ${DOCKER_GID} docker
-
 RUN adduser --disabled-password --gecos "" runner \
     && echo "runner ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-# && usermod -aG sudo,docker runner \
 
 USER runner
 WORKDIR /home/runner

@@ -1,8 +1,5 @@
 #!/bin/bash
 
-# sudo chown -R runner:runner /home/runner/.credentials /home/runner/.runner /home/runner/.settings 2>/dev/null || true
-# chmod 777 -R /home/runner/.credentials /home/runner/.runner /home/runner/.settings 2>/dev/null || true
-
 if [ ! -f ".config-volume/.credentials" ] && [ ! -f ".config-volume/.credentials_rsaparams" ] && [ ! -f ".config-volume/.runner" ]; then
     # Create the runner and start the configuration experience
     echo "Registrando o runner..."

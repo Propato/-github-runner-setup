@@ -1,8 +1,8 @@
 # GitHub Runner Setup
 
-This project defines a default configuration for a GitHub Runner. It creates a Ubuntu Docker container (with access to the host machine's daemon Docker) where the runner runs.
+This project defines a default configuration for a GitHub Runner. It creates a Google Cloud Docker container where the runner runs.
 
-This way, the runner will have all the shell and Docker functions, and if you need more, simply add them to the Dockerfile.
+This way, the runner will have all the shell functions in a isolated space, and if you need more functions, simply add them to the Dockerfile.
 
 Feel free to clone and use.
 
@@ -31,7 +31,7 @@ You may need to run the scripts as sudo if your user does not have the correct D
 
 ### Start
 
-To create the volume and image, start the Docker container and set permissions on the Docker group and volume:
+To create the volume and image, start the Docker container and volume:
 
 ```bash
 ./start.sh
