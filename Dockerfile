@@ -15,16 +15,6 @@ RUN adduser --disabled-password --gecos "" runner \
 USER runner
 WORKDIR /home/runner
 
-ARG NODE_VERSION=22.20.0
-ENV NVM_DIR=/home/runner/.nvm
-
-RUN mkdir -p $NVM_DIR && \
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-RUN . "$NVM_DIR/nvm.sh" && nvm install ${NODE_VERSION} && \
-    nvm use v${NODE_VERSION} && \
-    nvm alias default v${NODE_VERSION} && \
-    PATH="${NVM_DIR}/versions/node/v${NODE_VERSION}/bin/:${PATH}"
-
 # Download the latest runner package
 RUN curl -o actions-runner-linux-x64-2.328.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.328.0/actions-runner-linux-x64-2.328.0.tar.gz \
     && echo "01066fad3a2893e63e6ca880ae3a1fad5bf9329d60e77ee15f2b97c148c3cd4e  actions-runner-linux-x64-2.328.0.tar.gz" | shasum -a 256 -c \
