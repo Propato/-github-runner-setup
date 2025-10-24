@@ -1,15 +1,16 @@
-FROM ubuntu:latest
+FROM debian:bookworm-slim
 
 # Evitar prompts interativos
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update --fix-missing
-RUN apt-get install -y curl wget sudo adduser
-RUN apt-get upgrade -y
+RUN apt-get update --fix-missing && \
+    apt-get install -y \
+    curl \
+    sudo \
+    adduser
 
-# Limpeza
-RUN apt-get autoclean && \
-    apt-get -yq remove --purge && \
+RUN apt-get upgrade -y && \
+    apt-get clean && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 ARG DOCKER_GID=999
