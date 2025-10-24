@@ -29,7 +29,7 @@ RUN curl -o actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz -L https://github.
     tar xzf ./actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz && \
     rm actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz
 
-RUN ./bin/installdependencies.sh
+RUN sudo ./bin/installdependencies.sh
 
 COPY --chown=runner:runner register.sh ./
 RUN chmod +x register.sh
