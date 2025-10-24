@@ -24,7 +24,7 @@ USER runner
 WORKDIR /home/runner
 
 # Download the latest runner package
-ARG RUNNER_VERSION=2.328.0
+ARG RUNNER_VERSION=2.329.0
 RUN curl -o actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz -L https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz && \
     tar xzf ./actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz && \
     rm actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz
