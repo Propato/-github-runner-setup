@@ -1,12 +1,12 @@
 services:
-    dev-runner-service:
-        image: dev_runner_image
+    runner-service:
+        image: runner_image
         build:
             context: .
             args:
                 DOCKER_GID: ${DOCKER_GID}
         command: ["./register.sh"]
-        container_name: dev_runner_container
+        container_name: runner_container
         env_file: .env
         restart: unless-stopped
         volumes:

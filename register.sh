@@ -10,7 +10,6 @@ if [ ! -f ".config-volume/.credentials" ] && [ ! -f ".config-volume/.credentials
         exit 1
     fi
 
-    sudo ./bin/installdependencies.sh
     ./config.sh --url "$URL" --token "$TOKEN" --name "$NAME" --labels "$LABELS" --unattended --replace
 
     if [ $? -ne 0 ]; then
